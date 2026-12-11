@@ -203,9 +203,6 @@ class AuthController extends Controller {
         $email    = strtolower(trim($_POST['email']    ?? ''));
         $phone    = sanitize(trim($_POST['phone']      ?? ''));
         $rawCity  = trim($_POST['city'] ?? '');
-        if ($rawCity === '__other__' || empty($rawCity)) {
-            $rawCity = trim($_POST['other_city'] ?? '');
-        }
         $city = sanitize($rawCity);
         if (strcasecmp($city, 'bengaluru') === 0 || strcasecmp($city, 'bangalore (bengaluru)') === 0) {
             $city = 'Bangalore';
@@ -459,8 +456,10 @@ setcookie('kravyo_pending_email', '', time() - 3600, '/', '', false, true);
                         // Clean up pending registration
                         $this->emailVerModel->deletePendingRegistration($pendingEmail);
                         Session::remove('_pending_verification_email');
-setcookie('kravyo_pending_email', '', time() - 3600, '/', '', false, true);
+                        setcookie('kravyo_pending_email', '', time() - 3600, '/', '', false, true);
 
+                        // Switch to delivery session context so the flash appears on /delivery/login
+                        Session::switchToRole(ROLE_DELIVERY);
                         Session::setFlash('success', '🎉 Email verified! Your delivery partner application has been submitted and is pending admin approval.');
                         $this->redirect('/delivery/login');
                         return;

@@ -15,29 +15,6 @@ $cityLabels = [
     'Bangalore' => 'Bangalore (Bengaluru)',
     'Delhi'     => 'Delhi / NCR',
 ];
-
-$allIndianCities = [
-    'Agra', 'Ahmedabad', 'Ajmer', 'Aligarh', 'Allahabad (Prayagraj)', 'Amravati', 'Amritsar', 
-    'Anand', 'Asansol', 'Aurangabad (Chhatrapati Sambhaji Nagar)', 'Bangalore', 'Bardoli', 
-    'Bareilly', 'Belgaum (Belagavi)', 'Bhavnagar', 'Bhilai', 'Bhopal', 'Bhubaneswar', 
-    'Bikaner', 'Bokaro Steel City', 'Chandigarh', 'Chennai', 'Coimbatore', 'Cuttack', 
-    'Dehradun', 'Delhi', 'Dhanbad', 'Durgapur', 'Erode', 'Faridabad', 'Firozabad', 
-    'Gandhinagar', 'Ghaziabad', 'Gorakhpur', 'Gulbarga (Kalaburagi)', 'Guntur', 
-    'Gurgaon (Gurugram)', 'Guwahati', 'Gwalior', 'Hubli-Dharwad', 'Hyderabad', 'Indore', 
-    'Jabalpur', 'Jaipur', 'Jalandhar', 'Jalgaon', 'Jammu', 'Jamnagar', 'Jamshedpur', 
-    'Jhansi', 'Jodhpur', 'Kalyan-Dombivli', 'Kanpur', 'Kochi (Cochin)', 'Kolhapur', 
-    'Kolkata', 'Kollam', 'Kota', 'Kozhikode (Calicut)', 'Lucknow', 'Ludhiana', 'Madurai', 
-    'Mangalore (Mangaluru)', 'Meerut', 'Moradabad', 'Mumbai', 'Muzaffarnagar', 'Mysore (Mysuru)', 
-    'Nagpur', 'Nanded', 'Nashik', 'Navsari', 'Navi Mumbai', 'Nellore', 'Noida', 'Patna', 
-    'Pondicherry (Puducherry)', 'Pune', 'Raipur', 'Rajahmundry', 'Rajkot', 'Ranchi', 
-    'Rourkela', 'Saharanpur', 'Salem', 'Sangli', 'Shimla', 'Siliguri', 'Solapur', 
-    'Srinagar', 'Surat', 'Thane', 'Thiruvananthapuram (Trivandrum)', 'Thrissur', 
-    'Tiruchirappalli (Trichy)', 'Tirunelveli', 'Tirupati', 'Tiruppur', 'Udaipur', 
-    'Ujjain', 'Vadodara (Baroda)', 'Valsad', 'Vapi', 'Varanasi', 'Vasai-Virar', 
-    'Vijayawada', 'Visakhapatnam', 'Warangal'
-];
-$otherCities = array_values(array_diff($allIndianCities, $operatingCities));
-sort($otherCities);
 ?>
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -48,20 +25,6 @@ sort($otherCities);
                         <i class="bi bi-bicycle display-4 text-warning mb-2"></i>
                         <h3 class="fw-bold">Become a Delivery Partner</h3>
                         <p class="text-muted">Earn on your own schedule by delivering delicious home-cooked meals.</p>
-                    </div>
-
-                    <div class="d-flex justify-content-center mb-4">
-                        <div class="btn-group p-1 bg-light rounded-pill border" role="group">
-                            <a href="<?= url('/register?role=customer') ?>" class="btn btn-sm rounded-pill px-3 text-muted">
-                                <i class="bi bi-person-heart me-1"></i> Customer
-                            </a>
-                            <a href="<?= url('/register?role=chef') ?>" class="btn btn-sm rounded-pill px-3 text-muted">
-                                <i class="bi bi-shop me-1"></i> Home Chef
-                            </a>
-                            <a href="<?= url('/delivery/register') ?>" class="btn btn-sm rounded-pill px-3 btn-warning text-dark shadow-sm fw-bold">
-                                <i class="bi bi-bicycle me-1"></i> Delivery Partner
-                            </a>
-                        </div>
                     </div>
 
                     <?php View::partial('flash_messages'); ?>
@@ -107,24 +70,7 @@ sort($otherCities);
                                             </option>
                                         <?php endforeach; ?>
                                     </optgroup>
-                                    <optgroup label="🏙️ All Other Cities across India">
-                                        <?php foreach ($otherCities as $c): ?>
-                                            <option value="<?= htmlspecialchars($c, ENT_QUOTES) ?>">
-                                                <?= htmlspecialchars($cityLabels[$c] ?? $c, ENT_QUOTES) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </optgroup>
-                                    <optgroup label="✨ Can't find your city?">
-                                        <option value="__other__">➕ Other City (Type manually...)</option>
-                                    </optgroup>
                                 </select>
-                            </div>
-                            <div id="otherCityContainer" class="mt-2 d-none">
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-pencil-square text-muted"></i></span>
-                                    <input type="text" class="form-control form-control-lg border-start-0" id="other_city" name="other_city" placeholder="Type your operating city" maxlength="50">
-                                </div>
-                                <div class="form-text text-muted">Select or enter the city where you will fulfill deliveries.</div>
                             </div>
                         </div>
 
@@ -177,12 +123,6 @@ sort($otherCities);
                             <div id="dlFeedback" class="text-danger small mt-1 fw-semibold"></div>
                         </div>
                         
-                        <!-- Sending OTP feedback notice -->
-                        <div id="registerNotice" class="alert alert-success border-0 shadow-sm d-none align-items-center mb-3 py-2 px-3 rounded-3" style="background: #e8f5e9;">
-                            <span class="spinner-border spinner-border-sm text-success me-2"></span>
-                            <span class="small fw-semibold text-success"><i class="bi bi-envelope-check me-1"></i> Sending OTP to email... Please wait.</span>
-                        </div>
-
                         <div class="d-grid gap-2 mt-4">
                             <button type="submit" id="deliverySubmitBtn" class="btn btn-kravyo-primary btn-lg">
                                 <i class="bi bi-shield-check me-2"></i>Verify Email &amp; Submit Application
@@ -203,34 +143,14 @@ sort($otherCities);
 document.addEventListener('DOMContentLoaded', function () {
     const form       = document.getElementById('registerForm');
     const btn        = document.getElementById('deliverySubmitBtn');
-    const notice     = document.getElementById('registerNotice');
     const pwd        = document.getElementById('password');
     const confirmPwd = document.getElementById('confirm_password');
     const matchMsg   = document.getElementById('passwordMatchMsg');
-    const citySelect = document.getElementById('city');
-    const otherCityContainer = document.getElementById('otherCityContainer');
-    const otherCityInput = document.getElementById('other_city');
     const vehicleTypeSelect = document.getElementById('vehicle_type');
     const vehicleNumberInput = document.getElementById('vehicle_number');
     const dlInput = document.getElementById('driving_license_number');
     const vehicleFeedback = document.getElementById('vehicleFeedback');
     const dlFeedback = document.getElementById('dlFeedback');
-
-    // Handle city dropdown
-    if (citySelect && otherCityContainer && otherCityInput) {
-        citySelect.addEventListener('change', function () {
-            if (this.value === '__other__') {
-                otherCityContainer.classList.remove('d-none');
-                otherCityInput.setAttribute('required', 'required');
-                otherCityInput.focus();
-            } else {
-                otherCityContainer.classList.add('d-none');
-                otherCityInput.removeAttribute('required');
-                otherCityInput.classList.remove('is-invalid');
-                otherCityInput.value = '';
-            }
-        });
-    }
 
     // Dynamic vehicle type handling
     if (vehicleTypeSelect && vehicleNumberInput && dlInput) {
@@ -287,28 +207,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            // Custom City validation
-            if (citySelect && citySelect.value === '__other__') {
-                const customCity = (otherCityInput ? otherCityInput.value.trim() : '');
-                if (!customCity) {
-                    e.preventDefault();
-                    if (otherCityInput) {
-                        otherCityInput.classList.add('is-invalid');
-                        otherCityInput.focus();
-                    }
-                    return;
-                }
-                let customOption = citySelect.querySelector('option[data-custom="true"]');
-                if (!customOption) {
-                    customOption = document.createElement('option');
-                    customOption.setAttribute('data-custom', 'true');
-                    citySelect.appendChild(customOption);
-                }
-                customOption.value = customCity;
-                customOption.textContent = customCity;
-                citySelect.value = customCity;
-            }
-
             // Password match check
             if (pwd && confirmPwd && pwd.value !== confirmPwd.value) {
                 e.preventDefault();
@@ -363,15 +261,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
             }
-
-            if (notice) {
-                notice.classList.remove('d-none');
-                notice.classList.add('d-flex');
-            }
-            setTimeout(function() {
-                btn.disabled = true;
-            }, 50);
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending OTP...';
         });
     }
 });

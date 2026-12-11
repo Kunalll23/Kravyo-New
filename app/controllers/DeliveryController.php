@@ -113,9 +113,6 @@ class DeliveryController extends Controller {
         $email     = strtolower(trim($_POST['email'] ?? ''));
         $phone     = sanitize(trim($_POST['phone'] ?? ''));
         $rawCity   = trim($_POST['city'] ?? '');
-        if ($rawCity === '__other__' || empty($rawCity)) {
-            $rawCity = trim($_POST['other_city'] ?? '');
-        }
         $city = sanitize($rawCity);
         if (strcasecmp($city, 'bengaluru') === 0 || strcasecmp($city, 'bangalore (bengaluru)') === 0) {
             $city = 'Bangalore';
@@ -246,6 +243,9 @@ class DeliveryController extends Controller {
                 $fullName,
                 $plainOtp
             );
+
+            // Switch to public/customer session context so /verify-email receives the pending email & flash
+            Session::switchToRole(ROLE_CUSTOMER);
 
             // Store pending email in session and root cookie for verify-email screen
             Session::set('_pending_verification_email', $email);
